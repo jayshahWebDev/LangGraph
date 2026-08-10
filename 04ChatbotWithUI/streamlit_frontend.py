@@ -22,6 +22,5 @@ if user_input:
     result = chatflow.invoke({"chatHistory":[HumanMessage(content=user_input)]},config=CONFIG)
     assistant_message = result["chatHistory"][-1].content[0]['text']
 
-    print(assistant_message)
     st.chat_message("assistant").write(assistant_message)
     st.session_state["message_history"].append({"role": "assistant", "content": assistant_message})
